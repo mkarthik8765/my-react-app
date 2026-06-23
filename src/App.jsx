@@ -1,19 +1,20 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
-import ProductCard  from './components/ProductCard'
-import {usestate} from "react";
+import ProductCard from "./components/ProductCard";
+import products from "./components/product";
 
-const App = () =>{
-  const [count,setCount]=useState(0);
-  return(
-   <div>
-    <h1>{count}</h1>
-    <button onClick={()=>setCount(count+1)}>increase</button>
-    <button onClick={()=>setCount(count-1)}>decrease</button>
-   </div>
+function App() {
+  return (
+    <div>
+      <h1>Product List</h1>
+
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          name={product.name}
+          price={product.price}
+        />
+      ))}
+    </div>
   );
-        };
-export default App
+}
+
+export default App;

@@ -1,10 +1,10 @@
-const ProductCard =(props)=>{
-  return(
-    <div>
-      <h2>{props.title}</h2>
-      <p>Price: Rs.{props.price}</p>
-
+function ProductCard(props) {
+  return (
+    <div style={{ border: "1px solid black", padding: "10px", margin: "10px" }}>
+      <h2>{props.name}</h2>
+      <p>Price: ₹{props.price}</p>
     </div>
-  )
+  );
 }
-export default ProductCard
+
+export default ProductCard;
